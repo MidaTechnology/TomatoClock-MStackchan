@@ -1,4 +1,4 @@
-# Stackchan CoreS3 Pomodoro Pet
+# Stackchan CoreS3 Tomato Pet
 
 Arduino IDE firmware for an M5Stack CoreS3 mounted in a two-servo Stackchan body. It follows the supplied development plan: four focus lengths, a non-blocking timer, four expressions, safe motion sequences, distinct sounds, touch interaction, sleep mode, and persistent daily statistics.
 
@@ -8,7 +8,7 @@ Arduino IDE firmware for an M5Stack CoreS3 mounted in a two-servo Stackchan body
 - Stackchan two-servo mechanism
 - Official StackChan SCS0009 serial bus servos (UART1 TX GPIO 6 / RX GPIO 7)
 
-The conservative logical motion limits are in `StackchanPomodoro/Config.h`. Servo bus initialization, VM power enable and factory zero positions are handled by the official StackChan BSP.
+The conservative logical motion limits are in `Config.h`. Servo bus initialization, VM power enable and factory zero positions are handled by the official StackChan BSP.
 
 The neutral head height is controlled by `STACKCHAN_PITCH_CENTER` in `Config.h`. Smaller values lower the face; adjust it in small steps of 20-30 units (2-3 degrees).
 
@@ -17,7 +17,7 @@ The neutral head height is controlled by `STACKCHAN_PITCH_CENTER` in `Config.h`.
 1. Install Espressif's `esp32` board package.
 2. Install `M5Unified`, `IRremoteESP8266`, `M5Unit-NFC` and `ESP8266Audio` from Library Manager.
 3. Download the official [StackChan-BSP ZIP](https://github.com/m5stack/StackChan-BSP/archive/refs/heads/main.zip), then choose **Sketch > Include Library > Add .ZIP Library...** in Arduino IDE.
-4. Open `StackchanPomodoro/StackchanPomodoro.ino`.
+4. Open `src/StackchanPomodoro.ino`.
 5. Select `M5Stack-CoreS3` (or the matching CoreS3 board entry), enable PSRAM if the board menu exposes it, and upload.
 
 Wi-Fi is optional. By default the firmware stays offline and uses the CoreS3 RTC for the date/time plus ESP32 Preferences/NVS for settings and today's completed count. To calibrate the RTC at boot with NTP, fill `WIFI_SSID` and `WIFI_PASSWORD` in `StackchanPomodoro/Config.h`. When NTP succeeds, the RTC is written as UTC+8 wall-clock time because the CoreS3 RTC has no timezone metadata.
